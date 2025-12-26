@@ -1,0 +1,211 @@
+.departure-board {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.departure-board-placeholder {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem;
+  margin: 2rem 0;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.board-header h3 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+  font-size: 1.8rem;
+}
+
+.station-info {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 1rem;
+}
+
+.last-update {
+  font-size: 0.85rem;
+  color: #95a5a6;
+  font-style: italic;
+}
+
+.departures-table {
+  overflow-x: auto;
+}
+
+.table-header,
+.departure-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 2fr 100px 140px;
+  gap: 1rem;
+  padding: 0.8rem;
+  align-items: center;
+}
+
+.table-header {
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-body {
+  margin-top: 0.5rem;
+}
+
+.departure-row {
+  border-bottom: 1px solid #ecf0f1;
+  transition: background-color 0.2s ease;
+}
+
+.departure-row:hover {
+  background: #f8f9fa;
+}
+
+.departure-row:last-child {
+  border-bottom: none;
+}
+
+.time {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.delay {
+  display: block;
+  font-size: 0.8rem;
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.line-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.platform-badge {
+  display: inline-block;
+  background: #34495e;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.status-good {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-warning {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-bad {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+@media (max-width: 1024px) {
+  .table-header,
+  .departure-row {
+    grid-template-columns: 80px 120px 1fr 80px 120px;
+    font-size: 0.9rem;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .board-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .departure-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    border: none;
+  }
+
+  .departure-row:hover {
+    background: #e9ecef;
+  }
+
+  .col-time,
+  .col-line,
+  .col-destination,
+  .col-platform,
+  .col-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .col-time::before {
+    content: 'Time:';
+    font-weight: 600;
+  }
+
+  .col-line::before {
+    content: 'Line:';
+    font-weight: 600;
+  }
+
+  .col-destination::before {
+    content: 'To:';
+    font-weight: 600;
+  }
+
+  .col-platform::before {
+    content: 'Platform:';
+    font-weight: 600;
+  }
+
+  .col-status::before {
+    content: 'Status:';
+    font-weight: 600;
+  }
+}
